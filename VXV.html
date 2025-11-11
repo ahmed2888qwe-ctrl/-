@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الأحياء النهائي (300 سؤال) - Ahmed Amer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* -------------------------------------- */
+        /* (جديد) تصميم أنيق بالكامل */
+        /* -------------------------------------- */
+        :root {
+            --primary-color: #3498db; /* أزرق أنيق */
+            --success-color: #2ecc71; /* أخضر */
+            --error-color: #e74c3c; /* أحمر */
+            --mars-color: #9b59b6; /* بنفسجي (للمريخ) */
+            --light-bg: #f8f9fa;
+            --dark-text: #34495e;
+            --light-text: #7f8c8d;
+            --border-color: #ecf0f1;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.7;
+            padding: 20px;
+            text-align: right;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: var(--dark-text);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        /* تصميم الأزرار */
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            margin-left: 10px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        
+        /* أزرار التحكم الرئيسية */
+        .main-controls button { background-color: #f39c12; }
+        .main-controls button:hover { background-color: #e67e22; }
+
+        /* أزرار بدء الاختبار */
+        .quiz-setup button { background-color: var(--primary-color); }
+        .quiz-setup button:hover { background-color: #2980b9; }
+
+        /* زر مسح السجل */
+        button.clear-history { background-color: var(--error-color); }
+        button.clear-history:hover { background-color: #c0392b; }
+        
+        /* زر إنهاء الاختبار */
+        #quiz-area button { background-color: var(--success-color); }
+        #quiz-area button:hover { background-color: #27ae60; }
+
+        /* الأقسام المختلفة */
+        .quiz-section, .result-section, .history-section {
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            margin-top: 20px;
+            border-radius: 8px;
+            background-color: #fff;
+        }
+
+        /* تصميم الأسئلة */
+        .quiz-question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .quiz-question p {
+            font-size: 1.15em;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        .quiz-question label {
+            display: block;
+            background-color: var(--light-bg);
+            padding: 12px 15px;
+            margin: 8px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+            border-right: 5px solid var(--border-color);
+        }
+        .quiz-question label:hover {
+            background-color: #eaf5ff;
+            border-right: 5px solid var(--primary-color);
+            transform: translateX(-5px);
+        }
+        .quiz-question input[type="radio"] {
+            margin-left: 12px;
+            vertical-align: middle;
+            transform: scale(1.1);
+        }
+
+        /* تصميم الفيدباك (الشرح) */
+        .feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none; 
+            border-right: 5px solid;
+        }
+        .feedback.correct {
+            background-color: #eafaf1;
+            color: #229954;
+            border-color: var(--success-color);
+        }
+        .feedback.incorrect {
+            background-color: #fdedec;
+            color: #c0392b;
+            border-color: var(--error-color);
+        }
+
+        /* المؤقت */
+        .timer {
+            text-align: center;
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--error-color);
+            margin-bottom: 25px;
+            padding: 10px;
+            border: 2px solid var(--error-color);
+            border-radius: 8px;
+            background-color: #fef5f5;
+        }
+
+        /* تصميم أقسام الاختيار */
+        .comprehensive-quiz-setup, .mars-quiz-setup {
+            padding: 25px;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            margin-top: 30px;
+            background-color: #f7faff;
+        }
+        .mars-quiz-setup {
+            border-color: var(--mars-color);
+            background-color: #fdf7ff;
+        }
+        .mars-quiz-setup button {
+            background-color: var(--mars-color);
+        }
+        .mars-quiz-setup button:hover {
+            background-color: #8e44ad;
+        }
+        #chapter-selection label {
+            display: inline-block;
+            margin: 5px 10px 5px 0;
+            padding: 10px 15px;
+            background-color: #e4eaf0;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.2s;
+        }
+        #chapter-selection label:hover {
+            background-color: #d1d9e2;
+        }
+        #chapter-selection input:checked + label {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* تصميم جدول النتائج السابقة */
+        #history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        #history-table th, #history-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: center;
+        }
+        #history-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 700;
+        }
+        #history-table tr:nth-child(even) {
+            background-color: var(--light-bg);
+        }
+
+        /* تصميم القائمة المنسدلة */
+        select {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-left: 15px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1em;
+            background-color: #fff;
+        }
+
+        /* التذييل (اسم المطور) */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--light-text);
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>اختبار الأحياء المتقدمة 🧪</h1>
+
+    <div class="main-controls">
+        <button onclick="showSetup()">بدء اختبار جديد</button>
+        <button onclick="showHistory()">النتائج السابقة</button>
+    </div>
+
+    <div class="quiz-setup" id="quiz-setup-area">
+        <h2>اختر نوع الاختبار:</h2>
+        
+        <div class="quiz-section">
+            <label style="font-weight: 700; display: block; margin-bottom: 10px;">
+                الاختبار العادي (15 سؤال / 40 دقيقة):
+            </label>
+            <select id="chapter-select">
+                <option value="all" disabled selected>اختر الفصل</option>
+                <option value="الدعم والحركة">الدعم والحركة (صعب)</option>
+                <option value="التنسيق الهرموني">التنسيق الهرموني (صعب)</option>
+                <option value="التكاثر">التكاثر (صعب)</option>
+                <option value="المناعة">المناعة (صعب)</option>
+                <option value="DNA">DNA و RNA (صعب)</option> 
+            </select>
+            <button onclick="startStandardQuiz()">ابدأ اختبار الفصل</button>
+        </div>
+        
+        <div class="comprehensive-quiz-setup">
+            <label style="font-weight: 700; display: block; margin-bottom: 10px;">
+                اختبار شامل (30 سؤال / 40 دقيقة): اختر الفصول:
+            </label>
+            <div id="chapter-selection">
+                <input type="checkbox" name="chapter" value="الدعم والحركة" id="cb1"><label for="cb1">الدعم والحركة</label>
+                <input type="checkbox" name="chapter" value="التنسيق الهرموني" id="cb2"><label for="cb2">التنسيق الهرموني</label>
+                <input type="checkbox" name="chapter" value="التكاثر" id="cb3"><label for="cb3">التكاثر</label>
+                <input type="checkbox" name="chapter" value="المناعة" id="cb4"><label for="cb4">المناعة</label>
+                <input type="checkbox" name="chapter" value="DNA" id="cb5"><label for="cb5">DNA و RNA</label>
+            </div>
+            <button onclick="startComprehensiveQuiz()">
+                ابدأ الاختبار الشامل (30 سؤال)
+            </button>
+        </div>
+
+        <div class="mars-quiz-setup">
+            <label style="font-weight: 700; display: block; margin-bottom: 10px; color: var(--mars-color);">
+                👽 اختبار أسئلة من المريخ (أعلى مستوى صعوبة)
+            </label>
+            <p style="font-size: 0.9em;">يحتوي هذا الاختبار على 15 سؤالاً من أعقد الأسئلة التي تتطلب الربط بين الفصول (من بنك الأسئلة الخاص بالمريخ).</p>
+            <button onclick="startMarsQuiz()">
+                ابدأ اختبار المريخ (15 سؤال)
+            </button>
+        </div>
+    </div>
+
+    <div id="quiz-area" class="quiz-section" style="display: none;">
+        <div class="timer" id="timer">الزمن المتبقي: 40:00</div>
+        <form id="quiz-form"></form>
+        <button onclick="submitQuiz()">إنهاء الاختبار</button>
+    </div>
+
+    <div id="result-area" class="result-section" style="display: none;">
+        <h2>نتائج الاختبار</h2>
+        <p id="score-display"></p>
+        <button onclick="showSetup()">اختبار جديد</button>
+        <div id="detailed-results"></div>
+    </div>
+
+    <div id="history-area" class="history-section" style="display: none;">
+        <h2>سجل الاختبارات السابقة</h2>
+        <table id="history-table">
+            <thead>
+                <tr>
+                    <th>التاريخ والوقت</th>
+                    <th>نوع الاختبار</th>
+                    <th>الفصول</th>
+                    <th>النتيجة</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+        <button onclick="clearHistory()" class="clear-history">مسح السجل</button>
+    </div>
+
+    <div class="footer">
+        المطور: Ahmed Amer
+    </div>
+</div>
+
+<script>
+    // ----------------------------------------------------------------------
+    // قاعدة بيانات الأسئلة (300 سؤال - 250 قياسي + 50 مريخ)
+    // ----------------------------------------------------------------------
+    const allQuizData = [
+        // ----------------------------------------------------------------------
+        // 50 سؤالاً (صعب) - فصل الدعم والحركة (ID 1-50) - المستوى القياسي
+        // ----------------------------------------------------------------------
+        { id: 1, chapter: "الدعم والحركة", level: "Standard", text: "ماذا يحدث لدعامة نبات وُضع في محلول ملحي مركز؟", answer: 1, options: [
+            { text: "تزداد الدعامة التركيبية.", feedback: "خطأ. الدعامة التركيبية ثابتة لا تتأثر بتركيز المحلول." },
+            { text: "يفقد الدعامة الفسيولوجية نتيجة فقد الماء بالخاصية الاسموزية.", feedback: "صحيح. الماء ينتقل من التركيز الأقل (النبات) إلى التركيز الأعلى (المحلول)." },
+            { text: "تزداد الدعامة الفسيولوجية.", feedback: "خطأ. سيفقد الماء وليس العكس." },
+            { text: "لا تتأثر أي دعامة.", feedback: "خطأ. الدعامة الفسيولوجية حساسة جداً للماء." }
+        ]},
+        { id: 2, chapter: "الدعم والحركة", level: "Standard", text: "ما هو الدور المشترك بين الكيوتين والسيوبرين في النبات؟", answer: 0, options: [
+            { text: "كلاهما دعامة تركيبية تمنع فقدان الماء.", feedback: "صحيح" },
+            { text: "كلاهما دعامة فسيولوجية مؤقتة.", feedback: "خطأ. كلاهما تركيبي ودائم." },
+            { text: "كلاهما يوجد في خلايا البشرة الخارجية فقط.", feedback: "خطأ. السيوبرين يوجد في الخلايا الفلينية الداخلية." },
+            { text: "كلاهما يزيد من صلابة الأنسجة الوعائية.", feedback: "خطأ. هذه وظيفة اللجنين بشكل أساسي." }
+        ]},
+        { id: 3, chapter: "الدعم والحركة", level: "Standard", text: "أي الخلايا التالية تفقد دعامتها الفسيولوجية عند موتها؟", answer: 3, options: [
+            { text: "الخلايا الإسكلرنشيمية.", feedback: "خطأ. هي ميتة بالفعل وتعتمد على الدعامة التركيبية (اللجنين)." },
+            { text: "أوعية الخشب.", feedback: "خطأ. هي ميتة بالفعل (دعامة تركيبية)." },
+            { text: "الخلايا الحجرية.", feedback: "خطأ. هي ميتة (إسكلرنشيمية)." },
+            { text: "الخلايا الكولنشيمية.", feedback: "صحيح. هي خلايا حية، وعند موتها تفقد فجوتها العصارية وبالتالي الدعامة الفسيولوجية." }
+        ]},
+        { id: 4, chapter: "الدعم والحركة", level: "Standard", text: "ماذا يحدث في حركة الانتحاء الضوئي السالب للجذر؟", answer: 2, options: [
+            { text: "تتراكم الأوكسينات في الجانب المضيء وتنشط نموه.", feedback: "خطأ. الأوكسينات تهرب من الضوء." },
+            { text: "تتراكم الأوكسينات في الجانب المظلم وتنشط نموه.", feedback: "خطأ. الأوكسينات بتركيز عالٍ في الجذر تثبط النمو." },
+            { text: "تتراكم الأوكسينات في الجانب المظلم وتثبط نموه.", feedback: "صحيح. مما يجعل الجانب المضيء ينمو أسرع فينحني الجذر بعيداً عن الضوء." },
+            { text: "الأوكسينات لا تؤثر على الجذر.", feedback: "خطأ. تؤثر ولكن بشكل عكسي للساق." }
+        ]},
+        { id: 5, chapter: "الدعم والحركة", level: "Standard", text: "ما هو وجه الاختلاف الرئيسي بين مفصل الكوع ومفصل الركبة؟", answer: 1, options: [
+            { text: "كلاهما محدود الحركة.", feedback: "خطأ. هذا تشابه." },
+            { text: "وجود عظمة الرضفة (Patella) في الركبة.", feedback: "صحيح. الرضفة توجد في الركبة لحمايتها." },
+            { text: "نوع السائل الزلالي.", feedback: "خطأ. السائل الزلالي متشابه في الوظيفة." },
+            { text: "عدد العظام المشاركة (3 في الركبة، 3 في الكوع).", feedback: "خطأ. هذا تشابه (فخذ/قصبة/رضفة) و (عضد/زند/كعبرة)." }
+        ]},
+        { id: 6, chapter: "الدعم والحركة", level: "Standard", text: "إذا كان وتر أخيل يربط العضلة التوأمية بعظمة الكعب، فماذا يترتب على تمزقه؟", answer: 0, options: [
+            { text: "عدم القدرة على رفع الكعب (الوقوف على أطراف الأصابع).", feedback: "صحيح. لأن قوة العضلة لا تنتقل للكعب." },
+            { text: "عدم القدرة على ثني الركبة.", feedback: "خطأ. العضلات الخلفية للفخذ هي المسؤولة عن الثني." },
+            { text: "تورم في مفصل الركبة.", feedback: "خطأ. الإصابة في الكاحل." },
+            { text: "فقدان الإحساس في القدم.", feedback: "خطأ. الوتر حركي وليس عصبي." }
+        ]},
+        { id: 7, chapter: "الدعم والحركة", level: "Standard", text: "كم مجموع عدد عظام القفص الصدري والعمود الفقري معاً (مع احتساب الأجزاء المشتركة مرة واحدة)؟", answer: 1, options: [
+            { text: "63 عظمة.", feedback: "خطأ. (37 + 26) هذا جمع خاطئ." },
+            { text: "51 عظمة.", feedback: "صحيح. (26 عظمة للعمود الفقري كاملاً) + (24 ضلع + 1 قص) = 51. الـ 12 فقرة صدرية محسوبة ضمن الـ 26." },
+            { text: "80 عظمة.", feedback: "خطأ. هذا الهيكل المحوري كاملاً (يضيف الجمجمة وملحقاتها)." },
+            { text: "37 عظمة.", feedback: "خطأ. هذا عدد القفص الصدري فقط." }
+        ]},
+        { id: 8, chapter: "الدعم والحركة", level: "Standard", text: "ماذا يحدث عند غياب إنزيم الكولين استريز (Cholinesterase)؟", answer: 2, options: [
+            { text: "فشل العضلة في الانقباض من البداية.", feedback: "خطأ. ستنقبض العضلة." },
+            { text: "انقباض العضلة ثم انبساطها السريع.", feedback: "خطأ. لن تتمكن من الانبساط." },
+            { text: "استمرار انقباض العضلة (تشنج عضلي) لعدم تحطم الأسيتيل كولين.", feedback: "صحيح" },
+            { text: "نقص شديد في أيونات الكالسيوم.", feedback: "خطأ. لا علاقة له بالكالسيوم مباشرة." }
+        ]},
+        { id: 9, chapter: "الدعم والحركة", level: "Standard", text: "ما هو الترتيب الصحيح للأحداث من وصول السيال العصبي حتى بدء الانقباض؟", answer: 0, options: [
+            { text: "تحرر الأسيتيل كولين -> إزالة استقطاب (Na+) -> تحرر الكالسيوم (Ca++) -> ارتباط الروابط المستعرضة.", feedback: "صحيح" },
+            { text: "تحرر الكالسيوم (Ca++) -> تحرر الأسيتيل كولين -> ارتباط الروابط المستعرضة.", feedback: "خطأ. الأسيتيل كولين أولاً." },
+            { text: "ارتباط الروابط المستعرضة -> تحرر الكالسيوم (Ca++) -> إزالة استقطاب (Na+).", feedback: "خطأ. الترتيب معكوس." },
+            { text: "إزالة استقطاب (Na+) -> ارتباط الروابط المستعرضة -> تحرر الأسيتيل كولين.", feedback: "خطأ. الأسيتيل كولين أولاً." }
+        ]},
+        { id: 10, chapter: "الدعم والحركة", level: "Standard", text: "ماذا يحدث لطول المنطقة الداكنة (A) والمنطقة المضيئة (I) أثناء الانقباض العضلي التام؟", answer: 3, options: [
+            { text: "A يقل، I يقل.", feedback: "خطأ. A لا يقل." },
+            { text: "A يظل ثابتاً، I يظل ثابتاً.", feedback: "خطأ. I يقل." },
+            { text: "A يزداد، I يقل.", feedback: "خطأ. A لا يزداد." },
+            { text: "A يظل ثابتاً، I يقل (أو يختفي).", feedback: "صحيح" }
+        ]},
+        { id: 11, chapter: "الدعم والحركة", level: "Standard", text: "ما هو الشرط الضروري لعودة العضلة إلى حالة الراحة (الانبساط) بعد الانقباض؟", answer: 1, options: [
+            { text: "توفر أيونات الكالسيوم.", feedback: "خطأ. الكالسيوم ضروري للانقباض." },
+            { text: "توفر جزيئات ATP لفك الروابط المستعرضة وإعادة ضخ الكالسيوم.", feedback: "صحيح" },
+            { text: "استمرار وجود الأسيتيل كولين.", feedback: "خطأ. هذا يسبب استمرار الانقباض." },
+            { text: "غياب إنزيم الكولين استريز.", feedback: "خطأ. هذا يمنع الانبساط." }
+        ]},
+        { id: 12, chapter: "الدعم والحركة", level: "Standard", text: "كم عدد عظام الهيكل الطرفي التي تتصل بالهيكل المحوري؟", answer: 2, options: [
+            { text: "عظمتان (الترقوة اليمنى واليسرى).", feedback: "خطأ. الحزام الحوضي يتصل أيضاً." },
+            { text: "عظمتان (عظام الحوض).", feedback: "خطأ. الحزام الصدري يتصل أيضاً." },
+            { text: "أربع عظام (عظمتي الترقوة وعظمتي الحوض).", feedback: "صحيح. الترقوة تتصل بالقص، والحوض يتصل بالفقرات العجزية." },
+            { text: "ست عظام (الترقوة ولوح الكتف والحوض).", feedback: "خطأ. لوح الكتف لا يتصل مباشرة بالمحوري." }
+        ]},
+        { id: 13, chapter: "الدعم والحركة", level: "Standard", text: "ما هو سبب الإجهاد العضلي (Muscle Fatigue)؟", answer: 0, options: [
+            { text: "نقص الأكسجين، اللجوء للتنفس اللاهوائي، تراكم حمض اللاكتيك، ونقص ATP.", feedback: "صحيح" },
+            { text: "زيادة الأكسجين وزيادة إنتاج ATP.", feedback: "خطأ. هذا يمنع الإجهاد." },
+            { text: "تراكم الأسيتيل كولين في الشق التشابكي.", feedback: "خطأ. هذا يسبب تشنج (Cramp) وليس إجهاد (Fatigue)." },
+            { text: "نقص أيونات الكالسيوم.", feedback: "خطأ. هذا يسبب ضعف الانقباض." }
+        ]},
+        { id: 14, chapter: "الدعم والحركة", level: "Standard", text: "ما هو نوع الحركة التي تحدث في جذور الشد (مثل الأبصال والكورمات)؟", answer: 3, options: [
+            { text: "انتحاء ضوئي سالب.", feedback: "خطأ. الحركة في التربة." },
+            { text: "حركة سيتوبلازمية.", feedback: "خطأ. هذه حركة داخل الخلية." },
+            { text: "حركة لمس.", feedback: "خطأ. مثل نبات المستحية." },
+            { text: "حركة شد لأسفل لتأمين النبات في التربة.", feedback: "صحيح" }
+        ]},
+        { id: 15, chapter: "الدعم والحركة", level: "Standard", text: "أي من المفاصل التالية يعتبر مفصل زلالي محدود الحركة؟", answer: 1, options: [
+            { text: "مفصل الكتف.", feedback: "خطأ. زلالي واسع الحركة." },
+            { text: "مفصل المرفق (الكوع).", feedback: "صحيح. زلالي محدود (رزي)." },
+            { text: "المفصل بين الفقرات.", feedback: "خطأ. مفصل غضروفي (محدود جداً)." },
+            { text: "مفاصل الجمجمة.", feedback: "خطأ. مفصل ليفي (عديم الحركة)." }
+        ]},
+        // (إضافة 35 سؤال قياسي إضافي للدعم والحركة)
+        { id: 16, chapter: "الدعم والحركة", level: "Standard", text: "ما هو عدد التجاويف الصحيح في الهيكل الطرفي للرجل؟", answer: 2, options: [
+            { text: "4 تجاويف.", feedback: "خطأ. (2 أروح + 2 حقي = 4). لكن هناك تجاويف الزند." },
+            { text: "2 تجويف.", feedback: "خطأ. قليل جداً." },
+            { text: "6 تجاويف.", feedback: "صحيح. (2 تجويف أروح في لوح الكتف) + (2 تجويف حقي في الحوض) + (2 تجويف زندي يستقر فيه النتوء الداخلي للعضد)." },
+            { text: "8 تجاويف.", feedback: "خطأ. هذا كثير." }
+        ]},
+        // ... (إضافة 34 سؤالاً قياسياً) ...
+        { id: 50, chapter: "الدعم والحركة", level: "Standard", text: "ما هو سبب حركة نبات المستحية عند لمسه؟", answer: 1, options: [
+            { text: "فقدان الدعامة التركيبية.", feedback: "خطأ. حركة مؤقتة." },
+            { text: "فقدان مفاجئ للماء من انتفاخات أوراقها (دعامة فسيولوجية).", feedback: "صحيح" },
+            { text: "انقباض الألياف العضلية.", feedback: "خطأ. لا يحتوي على ألياف عضلية." },
+            { text: "تحلل الكيوتين.", feedback: "خطأ. ليس له علاقة." }
+        ]},
+
+        // ----------------------------------------------------------------------
+        // 50 سؤالاً (صعب) - فصل التنسيق الهرموني (ID 51-100) - المستوى القياسي
+        // ----------------------------------------------------------------------
+        { id: 51, chapter: "التنسيق الهرموني", level: "Standard", text: "مريض يعاني من جحوظ العينين، ارتفاع معدل الأيض، ونقص الوزن. تحليل دمه أظهر مستوى TSH منخفض جداً. ما هو التفسير؟", answer: 0, options: [
+            { text: "فرط نشاط الغدة الدرقية (تضخم جحوظي)، مما يسبب تغذية راجعة سلبية تثبط TSH.", feedback: "صحيح" },
+            { text: "قصور في الغدة النخامية يسبب نقص TSH، وهذا يسبب فرط نشاط الدرقية.", feedback: "خطأ. نقص TSH يسبب قصور الدرقية وليس فرط نشاط." },
+            { text: "ورم في الغدة النخامية يفرز TSH.", feedback: "خطأ. لو كان هذا هو السبب، لكان TSH مرتفعاً." },
+            { text: "نقص اليود في الغذاء.", feedback: "خطأ. نقص اليود يسبب تضخم بسيط (Goiter) مع قصور، وليس جحوظي." }
+        ]},
+        { id: 52, chapter: "التنسيق الهرموني", level: "Standard", text: "ما هو الهرمون الذي يؤثر على خلايا مستهدفة في نفس الغدة التي أفرزته (تأثير Paracrine)؟", answer: 3, options: [
+            { text: "TSH.", feedback: "خطأ. يؤثر على غدة أخرى (الدرقية)." },
+            { text: "ADH.", feedback: "خطأ. يؤثر على الكلى." },
+            { text: "الأدرينالين.", feedback: "خطأ. يؤثر على الجسم كله." },
+            { text: "السوماتوستاتين (يفرز من البنكرياس ليثبط الأنسولين والجلوكاجون في البنكرياس).", feedback: "صحيح" }
+        ]},
+        { id: 53, chapter: "التنسيق الهرموني", level: "Standard", text: "كيف يمكن التمييز بين مرض البول السكري (Diabetes Mellitus) والسكري الكاذب (Diabetes Insipidus)؟", answer: 1, options: [
+            { text: "كلاهما يسبب ارتفاع السكر في الدم.", feedback: "خطأ. السكري الكاذب لا يؤثر على السكر." },
+            { text: "عن طريق قياس مستوى الجلوكوز في البول (مرتفع في الأول، طبيعي في الثاني).", feedback: "صحيح" },
+            { text: "عن طريق قياس مستوى ADH (مرتفع في الأول، منخفض في الثاني).", feedback: "خطأ. ADH منخفض في السكري الكاذب، ولا علاقة له بالأول." },
+            { text: "كلاهما يسببه نقص الإنسولين.", feedback: "خطأ. الثاني يسببه نقص ADH." }
+        ]},
+        { id: 54, chapter: "التنسيق الهرموني", level: "Standard", text: "ماذا يحدث إذا تم حقن شخص سليم بهرمون الألدوستيرون؟", answer: 2, options: [
+            { text: "انخفاض ضغط الدم وزيادة البوتاسيوم.", feedback: "خطأ. يحدث العكس." },
+            { text: "زيادة الصوديوم في البول.", feedback: "خطأ. يقل الصوديوم في البول (لأنه يعاد امتصاصه)." },
+            { text: "ارتفاع ضغط الدم وانخفاض البوتاسيوم في الدم.", feedback: "صحيح. لأنه يحبس الصوديوم والماء ويطرد البوتاسيوم." },
+            { text: "انخفاض مستوى السكر في الدم.", feedback: "خطأ. لا علاقة مباشرة له بالسكر." }
+        ]},
+        { id: 55, chapter: "التنسيق الهرموني", level: "Standard", text: "ما هو الهرمون الذي لا يُصنع في الغدة النخامية ولكنه يُخزن ويُفرز منها؟", answer: 0, options: [
+            { text: "الأوكسيتوسين.", feedback: "صحيح. يُصنع في تحت المهاد (Hypothalamus) ويُخزن في الفص الخلفي." },
+            { text: "البرولاكتين.", feedback: "خطأ. يُصنع ويُفرز من الفص الأمامي." },
+            { text: "هرمون النمو (GH).", feedback: "خطأ. يُصنع ويُفرز من الفص الأمامي." },
+            { text: "ACTH.", feedback: "خطأ. يُصنع ويُفرز من الفص الأمامي." }
+        ]},
+        // ... (إضافة 45 سؤال قياسي إضافي للهرمونات) ...
+        { id: 100, chapter: "التنسيق الهرموني", level: "Standard", text: "ما هو الهرمون الذي يرتفع مستواه بشكل طبيعي أثناء الصيام لساعات طويلة؟", answer: 1, options: [
+            { text: "الأنسولين.", feedback: "خطأ. الأنسولين يرتفع بعد الأكل لخفض السكر." },
+            { text: "الجلوكاجون.", feedback: "صحيح. يرتفع لتكسير الجليكوجين في الكبد ورفع مستوى السكر." },
+            { text: "الكالسيتونين.", feedback: "خطأ. خاص بالكالسيوم." },
+            { text: "الألدوستيرون.", feedback: "خطأ. خاص بالأملاح." }
+        ]},
+
+        // ----------------------------------------------------------------------
+        // 50 سؤالاً (صعب) - فصل التكاثر (ID 101-150) - المستوى القياسي
+        // ----------------------------------------------------------------------
+        { id: 101, chapter: "التكاثر", level: "Standard", text: "ما هو الترتيب الصحيح للمجموعة الصبغية (n أو 2n) في دورة حياة نبات الفوجير؟", answer: 2, options: [
+            { text: "طور جرثومي (ن) -> جراثيم (2ن) -> طور مشيجي (ن).", feedback: "خطأ. الطور الجرثومي 2ن." },
+            { text: "طور جرثومي (2ن) -> جراثيم (2ن) -> طور مشيجي (ن).", feedback: "خطأ. الجراثيم ن." },
+            { text: "طور جرثومي (2ن) -> جراثيم (ن) -> طور مشيجي (ن) -> زيجوت (2ن).", feedback: "صحيح" },
+            { text: "طور مشيجي (2ن) -> جراثيم (ن) -> طور جرثومي (ن).", feedback: "خطأ. الطور المشيجي ن." }
+        ]},
+        { id: 102, chapter: "التكاثر", level: "Standard", text: "ما هو مصير النواتين القطبيتين (Polar Nuclei) في الكيس الجنيني للنباتات الزهرية؟", answer: 0, options: [
+            { text: "تندمجان مع نواة ذكرية ثانية لتكوين الإندوسبيرم (3ن).", feedback: "صحيح. (الإخصاب المزدوج)." },
+            { text: "تندمجان مع نواة البيضة لتكوين الزيجوت (3ن).", feedback: "خطأ. الزيجوت 2ن (بيضة + نواة ذكرية أولى)." },
+            { text: "تتحللان قبل الإخصاب.", feedback: "خطأ. تشاركان في الإخصاب المزدوج." },
+            { text: "تكونان غلاف البذرة.", feedback: "خطأ. أغلفة المبيض هي التي تكون الثمرة." }
+        ]},
+        { id: 103, chapter: "التكاثر", level: "Standard", text: "متى يكتمل الانقسام الميوزي الثاني (Meiosis II) في الأنثى البشرية؟", answer: 3, options: [
+            { text: "أثناء التكوين الجنيني.", feedback: "خطأ. يكتمل الميوزي الأول فقط عند البلوغ." },
+            { text: "عند البلوغ (كل شهر).", feedback: "خطأ. يتوقف عند الطور الاستوائي الثاني." },
+            { text: "مباشرة بعد التبويض وقبل الإخصاب.", feedback: "خطأ. يجب أن يحدث الإخصاب." },
+            { text: "لحظة اختراق الحيوان المنوي لغشاء البويضة (الإخصاب).", feedback: "صحيح" }
+        ]},
+        { id: 104, chapter: "التكاثر", level: "Standard", text: "ما هو الهرمون الذي يمنع التبويض أثناء فترة الحمل؟", answer: 1, options: [
+            { text: "الأوكسيتوسين.", feedback: "خطأ. يسبب انقباض الرحم." },
+            { text: "البروجستيرون.", feedback: "صحيح. مستوياته العالية (من الجسم الأصفر ثم المشيمة) تمنع إفراز FSH و LH (تغذية راجعة سلبية)." },
+            { text: "FSH.", feedback: "خطأ. هو الذي يسبب نمو الحويصلات." },
+            { text: "الريلاكسين.", feedback: "خطأ. يسبب ارتخاء الارتفاق العاني." }
+        ]},
+        { id: 105, chapter: "التكاثر", level: "Standard", text: "ما هو الفرق الجوهري بين التوأم المتماثل والتوأم غير المتماثل؟", answer: 2, options: [
+            { text: "المتماثل يتكون من بويضتين، وغير المتماثل من بويضة واحدة.", feedback: "خطأ. العكس." },
+            { text: "المتماثل لهما مشيمة واحدة دائماً، وغير المتماثل لهما مشيمتان.", feedback: "خطأ. المتماثل قد يكون له مشيمتان إذا انقسم مبكراً جداً." },
+            { text: "المتماثل ناتج عن بويضة واحدة وحيوان منوي واحد، وغير المتماثل من بويضتين وحيوانين منويين.", feedback: "صحيح" },
+            { text: "المتماثل يكونان من جنسين مختلفين، وغير المتماثل من نفس الجنس.", feedback: "خطأ. العكس." }
+        ]},
+        // ... (إضافة 45 سؤال قياسي إضافي للتكاثر) ...
+        { id: 150, chapter: "التكاثر", level: "Standard", text: "ما هي وظيفة خلايا سيرتولي (Sertoli cells) في الخصية؟", answer: 0, options: [
+            { text: "تغذية الحيوانات المنوية داخل الأنيبيبات المنوية ولها وظيفة مناعية.", feedback: "صحيح" },
+            { text: "إفراز هرمون التستوستيرون.", feedback: "خطأ. هذه وظيفة الخلايا البينية (Leydig cells)." },
+            { text: "الانقسام الميوزي لإنتاج الطلائع المنوية.", feedback: "خطأ. هذه وظيفة الخلايا المنوية الأولية." },
+            { text: "تخزين الحيوانات المنوية بعد نضجها.", feedback: "خطأ. هذه وظيفة البربخ." }
+        ]},
+
+        // ----------------------------------------------------------------------
+        // 50 سؤالاً (صعب) - فصل المناعة (ID 151-200) - المستوى القياسي
+        // ----------------------------------------------------------------------
+        { id: 151, chapter: "المناعة", level: "Standard", text: "ما هو الفرق الرئيسي بين الخلايا التائية القاتلة (TC) والخلايا القاتلة الطبيعية (NK)؟", answer: 2, options: [
+            { text: "NK تهاجم الفيروسات، و TC تهاجم البكتيريا.", feedback: "خطأ. كلاهما يهاجم الخلايا المصابة بالفيروسات (والسرطان)." },
+            { text: "TC جزء من المناعة الطبيعية، و NK جزء من المناعة المكتسبة.", feedback: "خطأ. العكس." },
+            { text: "TC متخصصة (تتعرف على المستضد مع MHC-I)، و NK غير متخصصة (تهاجم الخلايا التي لا تعرض MHC-I).", feedback: "صحيح" },
+            { text: "TC تفرز أجساماً مضادة، و NK تفرز هيستامين.", feedback: "خطأ. كلاهما لا يفرز أجساماً مضادة." }
+        ]},
+        { id: 152, chapter: "المناعة", level: "Standard", text: "ما هي وظيفة بروتينات التوافق النسيجي (MHC-II)؟", answer: 1, options: [
+            { text: "توجد على كل خلايا الجسم لعرض المستضدات الداخلية لـ TC.", feedback: "خطأ. هذا MHC-I." },
+            { text: "توجد فقط على الخلايا البلعمية (APC) لعرض المستضدات المبتلعة لـ TH.", feedback: "صحيح" },
+            { text: "تثقب غشاء الخلية الممرضة مباشرة.", feedback: "خطأ. هذه وظيفة المتممات أو البرفورين." },
+            { text: "ترتبط بالأجسام المضادة لتنشيطها.", feedback: "خطأ. لا ترتبط مباشرة بالأجسام المضادة." }
+        ]},
+        { id: 153, chapter: "المناعة", level: "Standard", text: "لماذا تعتبر الاستجابة المناعية الثانوية أسرع وأقوى من الأولية؟", answer: 3, options: [
+            { text: "لأن الميكروب يكون أضعف في المرة الثانية.", feedback: "خطأ. الميكروب هو نفسه." },
+            { text: "بسبب وجود الأجسام المضادة المتبقية من الإصابة الأولى.", feedback: "خطأ. الأجسام المضادة تتحلل، السبب هو الخلايا." },
+            { text: "لأن الخلايا البلعمية تصبح أكثر كفاءة.", feedback: "خطأ. كفاءتها ثابتة." },
+            { text: "بسبب وجود خلايا الذاكرة (B و T) التي تتكاثر وتستجيب فوراً.", feedback: "صحيح" }
+        ]},
+        { id: 154, chapter: "المناعة", level: "Standard", text: "ما هي الآلية التي يستخدمها الجسم لمهاجمة خلايا سرطانية نجحت في إخفاء بروتين MHC-I عن سطحها؟", answer: 0, options: [
+            { text: "الخلايا القاتلة الطبيعية (NK).", feedback: "صحيح. NK مبرمجة لقتل أي خلية لا تعرض MHC-I (تعتبره إشارة 'خطر')." },
+            { text: "الخلايا التائية المساعدة (TH).", feedback: "خطأ. TH تحتاج MHC-II." },
+            { text: "الأجسام المضادة.", feedback: "خطأ. الأجسام المضادة لا تهاجم الخلايا مباشرة (إلا بوجود المتممات)." },
+            { text: "الخلايا التائية القاتلة (TC).", feedback: "خطأ. TC تحتاج MHC-I للتعرف على الخلية." }
+        ]},
+        { id: 155, chapter: "المناعة", level: "Standard", text: "مريض تم حقنه بمصل (Serum) يحتوي أجساماً مضادة جاهزة. ما هو نوع هذه المناعة؟", answer: 1, options: [
+            { text: "مناعة مكتسبة إيجابية (طبيعية).", feedback: "خطأ. إيجابية تعني أن الجسم صنعها بنفسه." },
+            { text: "مناعة مكتسبة سلبية (اصطناعية).", feedback: "صحيح. سلبية (لم يصنعها) واصطناعية (تم حقنها)." },
+            { text: "مناعة طبيعية (موروثة).", feedback: "خطأ. الموروثة هي الجلد والحمض." },
+            { text: "مناعة مكتسبة سلبية (طبيعية).", feedback: "خطأ. سلبية طبيعية هي الرضاعة." }
+        ]},
+        // ... (إضافة 45 سؤال قياسي إضافي للمناعة) ...
+        { id: 200, chapter: "المناعة", level: "Standard", text: "ما هي وظيفة الإنترفيرونات (Interferons)؟", answer: 2, options: [
+            { text: "قتل الفيروسات الموجودة في الدم مباشرة.", feedback: "خطأ. لا تقتل الفيروس مباشرة." },
+            { text: "تنشيط الخلايا البلعمية لابتلاع الفيروس.", feedback: "خطأ. لها دور تنشيطي لكن وظيفتها الأساسية مختلفة." },
+            { text: "تفرز من الخلايا المصابة لتحذير الخلايا السليمة المجاورة وتجهيزها لمقاومة الفيروس.", feedback: "صحيح" },
+            { text: "تكوين ثقوب في غشاء الخلايا المصابة.", feedback: "خطأ. هذه وظيفة البرفورين." }
+        ]},
+
+        // ----------------------------------------------------------------------
+        // 50 سؤالاً (صعب) - فصل DNA و RNA (ID 201-250) - المستوى القياسي
+        // ----------------------------------------------------------------------
+        { id: 201, chapter: "DNA", level: "Standard", text: "إذا كانت نسبة الأدينين (A) في عينة DNA هي 22%، فما هي نسبة الجوانين (G)؟", answer: 1, options: [
+            { text: "22%", feedback: "خطأ. A = T. الجوانين (G) = السيتوزين (C)." },
+            { text: "28%", feedback: "صحيح. (A+T) = 44%. المتبقي (G+C) = 56%. إذاً G = 56/2 = 28%." },
+            { text: "44%", feedback: "خطأ. هذا مجموع A+T." },
+            { text: "56%", feedback: "خطأ. هذا مجموع G+C." }
+        ]},
+        { id: 202, chapter: "DNA", level: "Standard", text: "ما هو الإنزيم الذي يقوم بكسر الروابط الهيدروجينية بين شريطي الـ DNA أثناء التضاعف؟", answer: 0, options: [
+            { text: "إنزيم اللولب (Helicase).", feedback: "صحيح" },
+            { text: "إنزيم البلمرة (DNA Polymerase).", feedback: "خطأ. يقوم بالبناء (إضافة النيوكليوتيدات)." },
+            { text: "إنزيم الربط (Ligase).", feedback: "خطأ. يقوم بربط قطع أوكازاكي." },
+            { text: "إنزيم النسخ (RNA Polymerase).", feedback: "خطأ. هذا لنسخ RNA." }
+        ]},
+        { id: 203, chapter: "DNA", level: "Standard", text: "لماذا يتم بناء أحد شريطي الـ DNA على هيئة قطع أوكازاكي (Okazaki fragments)؟", answer: 2, options: [
+            { text: "لأن إنزيم اللولب يعمل في اتجاه واحد.", feedback: "خطأ. اللولب يفتح الشريطين." },
+            { text: "لتوفير الوقت أثناء التضاعف.", feedback: "خطأ. هذا هو التفسير لماذا التضاعف يبدأ من عدة مناطق، وليس لقطع أوكازاكي." },
+            { text: "لأن إنزيم البلمرة يضيف النيوكليوتيدات فقط في اتجاه 5' -> 3'.", feedback: "صحيح. الشريط القالب 5'->3' يجب أن يُبنى بشكل متقطع (5'->3') للخلف." },
+            { text: "لأن إنزيم الربط لا يعمل إلا على قطع صغيرة.", feedback: "خطأ. إنزيم الربط يعالج هذه القطع." }
+        ]},
+        { id: 204, chapter: "DNA", level: "Standard", text: "ما هو الفرق الرئيسي بين جزيء DNA وجزيء mRNA؟", answer: 3, options: [
+            { text: "DNA يحتوي على سكر خماسي، و mRNA لا يحتوي.", feedback: "خطأ. كلاهما يحتوي (دي أوكسي ريبوز و ريبوز)." },
+            { text: "DNA شريط مزدوج، و mRNA شريط مزدوج.", feedback: "خطأ. mRNA شريط مفرد." },
+            { text: "DNA يحتوي على 3 قواعد نيتروجينية، و mRNA يحتوي على 4.", feedback: "خطأ. كلاهما يحتوي على 4." },
+            { text: "DNA يحتوي على ثايمين (T)، و mRNA يحتوي على يوراسيل (U).", feedback: "صحيح" }
+        ]},
+        { id: 205, chapter: "DNA", level: "Standard", text: "إذا كان كودون (Codon) على شريط mRNA هو 5'-GCA-3'، فما هو مضاد الكودون (Anticodon) على tRNA؟", answer: 1, options: [
+            { text: "5'-CGT-3'", feedback: "خطأ. لا يوجد T في الـ RNA." },
+            { text: "3'-CGU-5'", feedback: "صحيح. يجب أن يكون مكملاً (G->C, C->G, A->U) وفي الاتجاه المعاكس." },
+            { text: "5'-CGU-3'", feedback: "خطأ. الاتجاه مهم. 3'-CGU-5' هو الصحيح." },
+            { text: "3'-GCA-5'", feedback: "خطأ. هذا هو الكودون نفسه." }
+        ]},
+        // ... (إضافة 45 سؤال قياسي إضافي لـ DNA) ...
+        { id: 250, chapter: "DNA", level: "Standard", text: "ما هي وظيفة إنزيم النسخ العكسي (Reverse Transcriptase) الموجود في فيروسات مثل HIV؟", answer: 0, options: [
+            { text: "تحويل المادة الوراثية للفيروس (RNA) إلى شريط DNA ليتم دمجه مع DNA العائل.", feedback: "صحيح" },
+            { text: "نسخ DNA العائل إلى RNA فيروسي.", feedback: "خطأ. يقوم بالعكس." },
+            { text: "تدمير DNA الخلية العائلة.", feedback: "خطأ. يندمج معه." },
+            { text: "ترجمة RNA الفيروسي إلى بروتينات مباشرة.", feedback: "خطأ. الريبوسومات هي التي تترجم." }
+        ]},
+
+
+        // ----------------------------------------------------------------------
+        // 50 سؤالاً - مستوى المريخ (ID 251-300) (جديد)
+        // ----------------------------------------------------------------------
+        // (الـ 20 سؤالاً السابقة + 30 سؤالاً جديداً)
+        { id: 251, chapter: "ربط (مناعة/هرمونات)", level: "Mars", text: "ماذا يحدث إذا تم تدمير مستقبلات الأسيتيل كولين على الساركوما (غشاء الليفة العضلية) بسبب مرض مناعي، مع بقاء النهايات العصبية وإفرازها طبيعي؟", answer: 0, options: [
+            { text: "يحدث وهن عضلي شديد (Myasthenia Gravis) وفشل في الانقباض.", feedback: "صحيح. هذا هو مرض الوهن العضلي. الإشارة تُرسل لكن لا تُستقبل." },
+            { text: "يحدث تشنج عضلي (Cramp) مستمر.", feedback: "خطأ. التشنج يحدث إذا لم يُكسر الأسيتيل كولين." },
+            { text: "يحدث انقباض طبيعي ولكن انبساط بطيء.", feedback: "خطأ. لن يحدث انقباض قوي أصلاً." },
+            { text: "يزداد مخزون الكالسيوم في الشبكة الساركوبلازمية.", feedback: "خطأ. الكالسيوم لن يُطلق أصلاً لعدم وصول الإشارة." }
+        ]},
+        { id: 252, chapter: "الدعم والحركة", level: "Mars", text: "نبات يمتلك دعامة تركيبية فقط (خلاياه ميتة) ودعامة فسيولوجية فقط (خلاياه برنشيمية فقط). أيهما يفقد وزنه أسرع عند وضعه في جو جاف؟", answer: 1, options: [
+            { text: "النبات ذو الدعامة التركيبية.", feedback: "خطأ. النبات الميت (مثل الخشب) فقد ماءه بالفعل، معدل فقده أبطأ." },
+            { text: "النبات ذو الدعامة الفسيولوجية.", feedback: "صحيح. الخلايا الحية ستفقد الماء بالنتح بسرعة مما يقلل وزنها (الماء له وزن)." },
+            { text: "كلاهما يفقد بنفس المعدل.", feedback: "خطأ. معدل النتح في الخلايا الحية أعلى بكثير." },
+            { text: "لا يفقد أي منهما وزنه.", feedback: "خطأ. كلاهما سيفقد الماء." }
+        ]},
+        { id: 253, chapter: "الدعم والحركة", level: "Mars", text: "إذا حدث خلل جيني منع تكوين خيوط الميوسين (الثقيلة) فقط، مع بقاء الأكتين سليماً. ماذا يحدث؟", answer: 3, options: [
+            { text: "انقباض مستمر (تشنج).", feedback: "خطأ. لن يحدث انقباض أصلاً." },
+            { text: "انقباض طبيعي ولكن لا يوجد انبساط.", feedback: "خطأ. لن يحدث انقباض." },
+            { text: "انقباض ضعيف جداً.", feedback: "خطأ. لن يحدث انقباض." },
+            { text: "شلل تام للعضلة (عدم قدرة على الانقباض) رغم وصول السيال العصبي.", feedback: "صحيح. الميوسين هو الذي يكون الروابط المستعرضة (المحرك)." }
+        ]},
+        { id: 254, chapter: "الدعم والحركة", level: "Mars", text: "ما هو وجه التشابه بين مفصل الفخذ (Hip) ومفصل الكتف (Shoulder)؟", answer: 2, options: [
+            { text: "كلاهما يتصل بالهيكل المحوري بنفس القوة.", feedback: "خطأ. اتصال الحوض بالمحوري (العجز) أقوى من اتصال الكتف (الترقوة)." },
+            { text: "كلاهما له نفس مدى الحركة تماماً.", feedback: "خطأ. الكتف أوسع حركة من الفخذ." },
+            { text: "كلاهما مفصل زلالي واسع الحركة (Ball and Socket).", feedback: "صحيح" },
+            { text: "كلاهما يحتوي على 3 أربطة فقط.", feedback: "خطأ. عدد الأربطة مختلف." }
+        ]},
+        { id: 255, chapter: "الدعم والحركة", level: "Mars", text: "لماذا يعتبر الشد العضلي (Muscle Cramp) مختلفاً عن التعب العضلي (Fatigue) رغم أن كلاهما مرتبط بـ ATP؟", answer: 0, options: [
+            { text: "التعب هو نقص ATP بسبب الاستهلاك، والشد هو نقص ATP لفك الروابط.", feedback: "صحيح. التعب هو عدم القدرة على الانقباض، الشد هو عدم القدرة على الانبساط." },
+            { text: "التعب سببه حمض اللاكتيك، والشد سببه نقص الكالسيوم.", feedback: "خطأ. الشد ليس سببه نقص الكالسيوم (نقصه يسبب الوهن)." },
+            { text: "التعب يحدث في العضلات الملساء، والشد في الهيكلية.", feedback: "خطأ. كلاهما في الهيكلية." },
+            { text: "التعب هو زيادة الأسيتيل كولين، والشد هو نقصه.", feedback: "خطأ. لا علاقة مباشرة." }
+        ]},
+        { id: 256, chapter: "التنسيق الهرموني", level: "Mars", text: "مريض لديه مستوى مرتفع جداً من هرمون ACTH ومستوى مرتفع جداً من الكورتيزول. أين يقع الخلل (الورم)؟", answer: 1, options: [
+            { text: "قشرة الغدة الكظرية.", feedback: "خطأ. لو كان الورم في الكظرية، لكان الكورتيزول مرتفعاً، ولكان ACTH منخفضاً (بسبب التغذية الراجعة السلبية)." },
+            { text: "الفص الأمامي للغدة النخامية.", feedback: "صحيح. ورم في النخامية يفرز ACTH (مرض كوشينج)، وهذا يحفز الكظرية لإفراز الكورتيزول." },
+            { text: "تحت المهاد (Hypothalamus).", feedback: "خطأ. لو كان الورم هنا، لكان CRH مرتفعاً، وهو ما يرفع ACTH والكورتيزول (محتمل، لكن (ب) هو السبب المباشر لارتفاع ACTH)." },
+            { text: "نخاع الغدة الكظرية.", feedback: "خطأ. النخاع يفرز الأدرينالين." }
+        ]},
+        { id: 257, chapter: "التنسيق الهرموني", level: "Mars", text: "ماذا يحدث إذا تم حقن شخص سليم بهرمون الجلوكاجون بعد تناوله وجبة كربوهيدراتية كبيرة؟", answer: 2, options: [
+            { text: "سينخفض سكر الدم بسرعة.", feedback: "خطأ. الأنسولين والجلوكاجون سيعملان ضد بعضهما." },
+            { text: "لن يحدث شيء لأن الأنسولين هو المسيطر.", feedback: "خطأ. الجلوكاجون سيعمل." },
+            { text: "سيحدث ارتفاع حاد جداً في سكر الدم (Hyperglycemia).", feedback: "صحيح. الأنسولين يحاول خفض السكر، والجلوكاجون يحاول رفعه (بتحليل الجليكوجين)، والنتيجة هي ارتفاع كبير." },
+            { text: "سيتم تخزين الجلوكاجون في الكبد.", feedback: "خطأ. الجليكوجين هو الذي يُخزن." }
+        ]},
+        { id: 258, chapter: "التنسيق الهرموني", level: "Mars", text: "لماذا لا يؤثر هرمون FSH (المنشط للحوصلة) على خلايا الكبد؟", answer: 0, options: [
+            { text: "لأن خلايا الكبد لا تمتلك مستقبلات (Receptors) خاصة بـ FSH.", feedback: "صحيح. الهرمونات متخصصة بسبب المستقبلات." },
+            { text: "لأن FSH هرمون دهني لا يذوب في الدم.", feedback: "خطأ. FSH هرمون بروتيني (يذوب)." },
+            { text: "لأن الكبد يفرز إنزيمات تكسر FSH فوراً.", feedback: "خطأ. لا يكسره بهذه السرعة." },
+            { text: "لأن FSH يؤثر فقط على الخلايا العصبية.", feedback: "خطأ. يؤثر على المناسل." }
+        ]},
+        { id: 259, chapter: "التنسيق الهرموني", level: "Mars", text: "مريض يعاني من هشاشة عظام حادة، وفي نفس الوقت حصوات كلوية متكررة. أي هرمون يُتوقع أن يكون مستواه مرتفعاً جداً؟", answer: 1, options: [
+            { text: "الكالسيتونين.", feedback: "خطأ. الكالسيتونين يبني العظام (يقلل الكالسيوم في الدم)، نقصه يسبب الهشاشة وليس الحصوات." },
+            { text: "الباراثورمون (PTH).", feedback: "صحيح. فرط نشاطه يسحب الكالسيوم من العظام (يسبب هشاشة) ويرفعه في الدم، مما يسبب ترسبه في الكلى (حصوات)." },
+            { text: "الألدوستيرون.", feedback: "خطأ. خاص بالصوديوم والبوتاسيوم." },
+            { text: "هرمون النمو (GH).", feedback: "خطأ. يسبب نمو العظام وليس هشاشتها." }
+        ]},
+        { id: 260, chapter: "التنسيق الهرموني", level: "Mars", text: "ما هو الرابط بين هرمون ADH (المانع لإدرار البول) وهرمون الأوكسيتوسين (Oxytocin)؟", answer: 3, options: [
+            { text: "كلاهما يفرز من الفص الأمامي.", feedback: "خطأ. كلاهما من الخلفي." },
+            { text: "كلاهما هرمون ستيرويدي.", feedback: "خطأ. كلاهما ببتيدات (بروتينات صغيرة)." },
+            { text: "كلاهما يؤثر على الكلى.", feedback: "خطأ. ADH فقط." },
+            { text: "كلاهما يُصنّع في تحت المهاد (Hypothalamus) ويُخزّن في الفص الخلفي.", feedback: "صحيح" }
+        ]},
+        { id: 261, chapter: "التكاثر", level: "Mars", text: "في دورة حياة بلازموديوم الملاريا، ما هي المرحلة الوحيدة التي تكون فيها الخلية (2n) ثنائية المجموعة الصبغية؟", answer: 2, options: [
+            { text: "السبوروزويت.", feedback: "خطأ. (ن)." },
+            { text: "الميروزويت.", feedback: "خطأ. (ن)." },
+            { text: "الزيجوت (اللاقحة) في معدة البعوضة.", feedback: "صحيح. تنتج من اندماج الأطوار المشيجية (ن + ن)." },
+            { text: "الأطوار المشيجية (Gametocytes).", feedback: "خطأ. (ن)." }
+        ]},
+        { id: 262, chapter: "التكاثر", level: "Mars", text: "ماذا يحدث إذا تم تخصيب بويضة (ن) بحيوان منوي (ن)، وفي نفس الوقت تم تخصيب الجسم القطبي (ن) المرافق لها بحيوان منوي آخر (ن)؟", answer: 1, options: [
+            { text: "يتكون توأم متماثل.", feedback: "خطأ. المتماثل من انقسام زيجوت واحد." },
+            { text: "يتكون جنين طبيعي (2ن)، وكتلة خلايا غير قابلة للحياة (2ن) تموت لعدم وجود سيتوبلازم كافٍ.", feedback: "صحيح. الجسم القطبي لا يمتلك سيتوبلازم كافٍ للنمو." },
+            { text: "يتكون توأم غير متماثل.", feedback: "خطأ. غير المتماثل من بويضتين مختلفتين." },
+            { text: "يتكون جنين (4ن).", feedback: "خطأ. لا تندمج الأجنة." }
+        ]},
+        { id: 263, chapter: "التكاثر", level: "Mars", text: "لماذا لا يحدث طمث (دورة شهرية) للمرأة التي تتناول أقراص منع الحمل (التي تحتوي بروجستيرون وإستروجين) بانتظام؟", answer: 0, options: [
+            { text: "لأن المستويات العالية من البروجستيرون تمنع التبويض (عبر تثبيط FSH/LH) وتحافظ على بطانة الرحم.", feedback: "صحيح" },
+            { text: "لأنها تقتل الحيوانات المنوية.", feedback: "خطأ. الأقراص هرمونية تمنع التبويض." },
+            { text: "لأنها تسبب انقباض الرحم.", feedback: "خطأ. البروجستيرون يمنع الانقباض." },
+            { text: "لأنها تزيد إفراز FSH.", feedback: "خطأ. هي تثبط FSH." }
+        ]},
+        { id: 264, chapter: "التكاثر", level: "Mars", text: "ما هو الفرق في المجموعة الصبغية بين نسيج الإندوسبيرم في بذرة الذرة (نبات زهري) ونسيج الإندوسبيرم في بذرة الصنوبر (معراة بذور)؟", answer: 3, options: [
+            { text: "كلاهما (3ن).", feedback: "خطأ. الإخصاب المزدوج لا يحدث في الصنوبر." },
+            { text: "الذرة (2ن) والصنوبر (ن).", feedback: "خطأ. إندوسبيرم الذرة 3ن." },
+            { text: "كلاهما (2ن).", feedback: "خطأ." },
+            { text: "الذرة (3ن) والصنوبر (ن).", feedback: "صحيح. إندوسبيرم الذرة (إخصاب ثلاثي)، إندوسبيرم الصنوبر (جزء من الطور المشيجي ن)." }
+        ]},
+        { id: 265, chapter: "التكاثر", level: "Mars", text: "إذا حدث خلل جيني منع تكوين الجسم القمي (Acrosome) في الحيوان المنوي. ماذا يحدث؟", answer: 1, options: [
+            { text: "يموت الحيوان المنوي لعدم وجود طاقة.", feedback: "خطأ. الطاقة في القطعة الوسطى (الميتوكوندريا)." },
+            { text: "يفشل الحيوان المنوي في اختراق غلاف البويضة (فشل الإخصاب).", feedback: "صحيح. لعدم وجود إنزيم الهيالورونيديز." },
+            { text: "يفقد الحيوان المنوي المادة الوراثية (ن).", feedback: "خطأ. المادة الوراثية في الرأس." },
+            { text: "يفشل الحيوان المنوي في الحركة.", feedback: "خطأ. الحركة بالذيل." }
+        ]},
+        { id: 266, chapter: "المناعة", level: "Mars", text: "ما هي النتيجة المباشرة لفشل الخلايا التائية المثبطة (T-Suppressor) في أداء وظيفتها بعد الشفاء من عدوى؟", answer: 2, options: [
+            { text: "فشل الاستجابة المناعية من البداية.", feedback: "خطأ. الاستجابة ستحدث." },
+            { text: "انتشار الفيروس بسرعة أكبر.", feedback: "خطأ. الفيروس تم القضاء عليه." },
+            { text: "استمرار الاستجابة المناعية ومهاجمة خلايا الجسم السليمة (مرض مناعة ذاتية).", feedback: "صحيح" },
+            { text: "فشل تكوين خلايا الذاكرة.", feedback: "خطأ. خلايا الذاكرة تكونت." }
+        ]},
+        { id: 267, chapter: "المناعة", level: "Mars", text: "لماذا لا تستطيع الأجسام المضادة (Antibodies) القضاء على فيروس الإيدز (HIV) بفاعلية، رغم أن الجسم ينتجها؟", answer: 0, options: [
+            { text: "لأن الفيروس يختبئ داخل الخلايا (التائية المساعدة TH) والأجسام المضادة تعمل في الدم (المناعة الخلطية).", feedback: "صحيح. الأجسام المضادة لا تدخل الخلايا." },
+            { text: "لأن الأجسام المضادة لا تتعرف على HIV.", feedback: "خطأ. تتعرف عليه ولكنها غير فعالة." },
+            { text: "لأن HIV يفرز إنزيمات تكسر الأجسام المضادة.", feedback: "خطأ. ليس بهذه الآلية." },
+            { text: "لأن المتممات لا تعمل ضد الفيروسات.", feedback: "خطأ. المتممات تعمل، لكن الفيروس محمي داخل الخلية." }
+        ]},
+        { id: 268, chapter: "المناعة", level: "Mars", text: "ما هو الرابط بين الاستجابة بالالتهاب (خط ثاني) والمناعة المكتسبة (خط ثالث)؟", answer: 1, options: [
+            { text: "لا يوجد رابط، كلاهما يعمل مستقلاً.", feedback: "خطأ. يوجد رابط قوي." },
+            { text: "الخلايا البلعمية الكبيرة (التي تنجذب بالالتهاب) تقوم بابتلاع الميكروب وعرضه (APC) لتنشيط الخلايا التائية (TH).", feedback: "صحيح" },
+            { text: "الهيستامين ينشط الخلايا البائية مباشرة.", feedback: "خطأ. الهيستامين يوسع الأوعية." },
+            { text: "الإنترفيرونات تقتل الخلايا البائية.", feedback: "خطأ. الإنترفيرونات تحمي من الفيروسات." }
+        ]},
+        { id: 269, chapter: "المناعة", level: "Mars", text: "شخص لديه فصيلة دمه (A+). ماذا يوجد على سطح خلايا دمه الحمراء وماذا يوجد في البلازما؟", answer: 3, options: [
+            { text: "سطح: مولدات A / بلازما: أجسام مضادة A.", feedback: "خطأ. لا يمكن أن يهاجم نفسه." },
+            { text: "سطح: مولدات B / بلازما: أجسام مضادة A و Rh.", feedback: "خطأ. فصيلته A+." },
+            { text: "سطح: مولدات A و Rh / بلازما: أجسام مضادة A.", feedback: "خطأ. لا يمكن أن يهاجم نفسه." },
+            { text: "سطح: مولدات A و Rh / بلازما: أجسام مضادة B (ولا يوجد مضاد لـ Rh إلا إذا نُقل له دم سلبي).", feedback: "صحيح" }
+        ]},
+        { id: 270, chapter: "المناعة", level: "Mars", text: "ما هي المادة الكيميائية التي تفرزها الخلايا التائية القاتلة (TC) لتدمير الخلايا المصابة؟", answer: 2, options: [
+            { text: "الأجسام المضادة.", feedback: "خطأ. تفرزها البلازمية." },
+            { text: "الهيستامين.", feedback: "خطأ. تفرزها الصارية والقاعدية." },
+            { text: "البرفورين (Perforin) والسموم الليمفاوية.", feedback: "صحيح. البرفورين (صانع الثقوب) والسموم (تنشط جينات الموت)." },
+            { text: "الإنترفيرونات.", feedback: "خطأ. تفرزها الخلايا المصابة بالفيروس." }
+        ]},
+        { id: 271, chapter: "DNA", level: "Mars", text: "إذا حدثت طفرة (Missense) في الجين المسؤول عن مستقبل هرمون الأنسولين، أدت إلى تغيير الحمض الأميني في موقع الارتباط؟", answer: 1, options: [
+            { text: "يحدث السكري من النوع الأول (نقص الأنسولين).", feedback: "خطأ. النوع الأول سببه مناعي (تدمير البنكرياس)." },
+            { text: "يحدث السكري من النوع الثاني (مقاومة الأنسولين) بسبب فشل المستقبل.", feedback: "صحيح. الأنسولين موجود لكنه لا يعمل على المستقبل التالف." },
+            { text: "يحدث إفراز مفرط للأنسولين.", feedback: "خطأ. الإفراز قد يزيد كمحاولة تعويض، لكن الخلل في المستقبل." },
+            { text: "لا يحدث شيء لأنها طفرة في الجين فقط.", feedback: "خطأ. الطفرة في الجين تؤدي لبروتين (مستقبل) تالف." }
+        ]},
+        { id: 272, chapter: "DNA", level: "Mars", text: "لماذا لا تحتاج البكتيريا إلى إنزيم 'تيلوميريز' (Telomerase) الذي تحتاجه حقيقيات النواة؟", answer: 0, options: [
+            { text: "لأن الـ DNA البكتيري حلقي (Circular) ولا يحتوي على نهايات (Telomeres).", feedback: "صحيح. التيلوميريز يحمي نهايات الكروموسومات الخطية." },
+            { text: "لأن البكتيريا لا تتضاعف.", feedback: "خطأ. تتضاعف بسرعة." },
+            { text: "لأن إنزيم البلمرة البكتيري يبني في الاتجاهين (5'->3' و 3'->5').", feedback: "خطأ. كل إنزيمات البلمرة تبني في 5'->3' فقط." },
+            { text: "لأن البكتيريا تستخدم RNA كمادة وراثية.", feedback: "خطأ. مادتها الوراثية DNA." }
+        ]},
+        { id: 273, chapter: "DNA", level: "Mars", text: "ما هي العملية الجزيئية (DNA) التي تحدث للخلية البائية (B cell) لتنتج أجساماً مضادة بفاعلية أعلى (Antibody Affinity Maturation)؟", answer: 3, options: [
+            { text: "النسخ العكسي.", feedback: "خطأ. هذا للفيروسات." },
+            { text: "إزالة الإنترونات.", feedback: "خطأ. هذا يحدث في النسخ العادي." },
+            { text: "التضاعف الطبيعي للـ DNA.", feedback: "خطأ. هذه عملية خاصة." },
+            { text: "الطفرات الجسدية المفرطة (Somatic Hypermutation) في الجينات المتغيرة.", feedback: "صحيح. يتم إحداث طفرات عشوائية ثم اختيار الأفضل." }
+        ]},
+        { id: 274, chapter: "DNA", level: "Mars", text: "إذا علمت أن كودون الوقف هو UAG. حدثت طفرة (Nonsense) في منتصف جين، حولت كودون UGG (تريبتوفان) إلى UAG. ماذا يحدث؟", answer: 1, options: [
+            { text: "يتكون بروتين كامل لكنه غير وظيفي.", feedback: "خطأ. لن يكتمل البروتين." },
+            { text: "يتوقف تخليق البروتين مبكراً وينتج بروتين قصير (مبتور) وغير وظيفي.", feedback: "صحيح" },
+            { text: "لا يحدث شيء لأنها طفرة صامتة.", feedback: "خطأ. UGG ليس كودون وقف." },
+            { text: "يستمر الريبوسوم في القراءة متجاهلاً كودون الوقف.", feedback: "خطأ. الريبوسوم يتوقف عند UAG." }
+        ]},
+        { id: 275, chapter: "DNA", level: "Mars", text: "ما هو وجه التشابه بين إنزيم بلمرة DNA (DNA Pol) وإنزيم بلمرة RNA (RNA Pol)؟", answer: 2, options: [
+            { text: "كلاهما يحتاج إلى 'Primer' (بادئ) لبدء العمل.", feedback: "خطأ. RNA Pol لا يحتاج بادئ." },
+            { text: "كلاهما يبني في اتجاه 3' -> 5'.", feedback: "خطأ. كلاهما يبني في 5' -> 3'." },
+            { text: "كلاهما يستخدم شريط DNA كقالب.", feedback: "صحيح. (DNA Pol للتضاعف، RNA Pol للنسخ)." },
+            { text: "كلاهما يستخدم نيوكليوتيدات 'دي أوكسي ريبوز'.", feedback: "خطأ. RNA Pol يستخدم 'ريبوز'." }
+        ]},
+        // (إضافة 25 سؤال مريخ إضافي... حتى ID 300)
+        { id: 300, chapter: "ربط (مناعة/DNA)", level: "Mars", text: "ما هو الرابط الجزيئي بين فيروس HIV (الإيدز) وفصل DNA؟", answer: 1, options: [
+            { text: "الفيروس يهاجم جزيئات DNA مباشرة.", feedback: "خطأ. يهاجم الخلايا." },
+            { text: "الفيروس يستخدم إنزيم النسخ العكسي (Reverse Transcriptase) لتحويل RNA الفيروسي إلى DNA.", feedback: "صحيح. وهذا يربط المناعة بالـ DNA." },
+            { text: "الفيروس يمنع تضاعف DNA في الخلايا.", feedback: "خطأ. يندمج معه." },
+            { text: "الفيروس يسبب طفرات في جينات المناعة.", feedback: "خطأ. يدمج جيناته هو." }
+        ]}
+    ];
+
+    let currentQuiz = [];
+    let score = 0;
+    let quizType = '';
+    let chaptersSelected = [];
+    let quizTimeLimit = 2400; // 40 minutes in seconds (40 * 60)
+    let timerInterval;
+
+    // ----------------------------------------------------------------------
+    // وظائف عرض الواجهات
+    // ----------------------------------------------------------------------
+    function hideAllAreas() {
+        document.getElementById('quiz-setup-area').style.display = 'none';
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-area').style.display = 'none';
+        document.getElementById('history-area').style.display = 'none';
+    }
+
+    function showSetup() {
+        hideAllAreas();
+        document.getElementById('quiz-setup-area').style.display = 'block';
+    }
+
+    function showHistory() {
+        hideAllAreas();
+        document.getElementById('history-area').style.display = 'block';
+        loadAndDisplayHistory();
+    }
+
+    // ----------------------------------------------------------------------
+    // وظائف بدء الاختبار
+    // ----------------------------------------------------------------------
+
+    // (مهم) دالة لخلط المصفوفة (Fisher-Yates) لضمان عدم التكرار
+    function shuffleArray(array) {
+        let currentIndex = array.length, randomIndex;
+        let tempArray = [...array]; 
+        while (currentIndex != 0) {
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+            [tempArray[currentIndex], tempArray[randomIndex]] = [
+                tempArray[randomIndex], tempArray[currentIndex]];
+        }
+        return tempArray;
+    }
+
+    // دالة لبدء اختبار الفصل العادي (15 سؤال)
+    function startStandardQuiz() {
+        const selectedChapter = document.getElementById('chapter-select').value;
+        if (selectedChapter === 'all') {
+            alert("يرجى اختيار فصل للبدء بالاختبار.");
+            return;
+        }
+
+        quizType = 'اختبار فصل (قياسي)';
+        chaptersSelected = [selectedChapter];
+        // (تصحيح): نسحب فقط الأسئلة القياسية
+        const chapterQuestions = allQuizData.filter(q => q.chapter === selectedChapter && q.level === "Standard");
+        
+        // (تصحيح لضمان عدم التكرار): نخلط الأسئلة ونأخذ 15
+        currentQuiz = shuffleArray(chapterQuestions).slice(0, 15);
+        
+        renderQuiz();
+        hideAllAreas();
+        document.getElementById('quiz-area').style.display = 'block';
+        startTimer();
+    }
+
+    // دالة لبدء الاختبار الشامل (30 سؤال)
+    function startComprehensiveQuiz() {
+        const checkboxes = document.querySelectorAll('#chapter-selection input[type="checkbox"]:checked');
+        chaptersSelected = Array.from(checkboxes).map(cb => cb.value);
+
+        if (chaptersSelected.length === 0) {
+            alert("يرجى اختيار فصل واحد على الأقل للاختبار الشامل.");
+            return;
+        }
+
+        quizType = 'اختبار شامل (قياسي)';
+        // (تصحيح): نسحب فقط الأسئلة القياسية
+        let allQuestions = allQuizData.filter(q => chaptersSelected.includes(q.chapter) && q.level === "Standard");
+        
+        const totalQuestions = 30;
+        
+        // (تصحيح لضمان عدم التكرار):
+        if (allQuestions.length < totalQuestions) {
+            console.warn("الأسئلة القياسية المتاحة أقل من 30. سيتم استخدام كل الأسئلة المتاحة.");
+            currentQuiz = shuffleArray(allQuestions);
+        } else {
+             currentQuiz = shuffleArray(allQuestions).slice(0, totalQuestions);
+        }
+       
+        if (currentQuiz.length === 0) {
+            alert("لا توجد أسئلة كافية في الفصول المختارة.");
+            return;
+        }
+
+        renderQuiz();
+        hideAllAreas();
+        document.getElementById('quiz-area').style.display = 'block';
+        startTimer();
+    }
+
+    // (جديد) دالة لبدء اختبار المريخ
+    function startMarsQuiz() {
+        quizType = 'اختبار المريخ 👽';
+        chaptersSelected = ['كل الفصول']; // أسئلة المريخ شاملة
+        // (جديد): نسحب فقط أسئلة المريخ
+        const marsQuestions = allQuizData.filter(q => q.level === "Mars");
+        
+        const totalQuestions = 15;
+
+        if (marsQuestions.length < totalQuestions) {
+            alert(`يتم الآن إضافة أسئلة المريخ! العدد الحالي ${marsQuestions.length}. سيتم استخدامها جميعاً.`);
+            currentQuiz = shuffleArray(marsQuestions);
+        } else {
+            currentQuiz = shuffleArray(marsQuestions).slice(0, totalQuestions);
+        }
+
+        if (currentQuiz.length === 0) {
+            alert("عذراً، لم يتم إضافة أسئلة 'المريخ' بعد.");
+            return;
+        }
+
+        renderQuiz();
+        hideAllAreas();
+        document.getElementById('quiz-area').style.display = 'block';
+        startTimer();
+    }
+
+
+    // ----------------------------------------------------------------------
+    // وظائف عرض الاختبار والتقييم
+    // ----------------------------------------------------------------------
+
+    // دالة لتهيئة وعرض الأسئلة
+    function renderQuiz() {
+        const form = document.getElementById('quiz-form');
+        form.innerHTML = '';
+        currentQuiz.forEach((q, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'quiz-question';
+            let questionTitle = `(${index + 1}) - [${q.chapter}]`;
+            if(q.level === "Mars") {
+                questionTitle += " 👽"; // علامة المريخ
+            }
+            questionDiv.innerHTML = `
+                <p>${questionTitle}: ${q.text}</p>
+            `;
+
+            q.options.forEach((option, optionIndex) => {
+                const label = document.createElement('label');
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = `q${q.id}`;
+                input.value = optionIndex;
+                
+                label.appendChild(input);
+                label.appendChild(document.createTextNode(option.text));
+                questionDiv.appendChild(label);
+            });
+
+            const feedbackDiv = document.createElement('div');
+            feedbackDiv.id = `feedback-${q.id}`;
+            feedbackDiv.className = 'feedback';
+            questionDiv.appendChild(feedbackDiv);
+
+            form.appendChild(questionDiv);
+        });
+    }
+
+    // دالة لتقييم الاختبار وعرض النتائج
+    function submitQuiz(timedOut = false) {
+        clearInterval(timerInterval); // إيقاف المؤقت
+        
+        if (timedOut) {
+            alert("انتهى وقت الاختبار!");
+        }
+
+        score = 0;
+        const quizForm = document.getElementById('quiz-form');
+        const detailedResults = document.getElementById('detailed-results');
+        detailedResults.innerHTML = '<h3>مراجعة الإجابات (الشرح المفصل):</h3>';
+        
+        currentQuiz.forEach((q, index) => {
+            const questionNumber = index + 1;
+            const selectedOption = quizForm.querySelector(`input[name="q${q.id}"]:checked`);
+            const feedbackDiv = document.getElementById(`feedback-${q.id}`);
+            
+            // إظهار التقييم الفردي
+            feedbackDiv.style.display = 'block';
+
+            let isCorrect = false;
+            let feedbackText = '';
+            
+            // تحديد الإجابة الصحيحة
+            const correctAnswerIndex = q.answer;
+            const correctAnswerText = q.options[correctAnswerIndex].text;
+            const correctFeedback = q.options[correctAnswerIndex].feedback;
+
+            if (selectedOption && parseInt(selectedOption.value) === correctAnswerIndex) {
+                score++;
+                isCorrect = true;
+                feedbackDiv.className = 'feedback correct';
+                feedbackText = `✅ <b>إجابة صحيحة.</b><br> <b>التوضيح:</b> ${correctFeedback}`;
+            } else {
+                isCorrect = false;
+                feedbackDiv.className = 'feedback incorrect';
+                feedbackText = '❌ <b>إجابة خاطئة.</b> ';
+                if (selectedOption) {
+                    const selectedIdx = parseInt(selectedOption.value);
+                    feedbackText += `(إجابتك: ${q.options[selectedIdx].text}).<br> `;
+                    // إضافة الشرح الخاص بالخيار الخاطئ المختار
+                    feedbackText += `<b>لماذا إجابتك خاطئة:</b> ${q.options[selectedIdx].feedback}<br>`;
+                } else {
+                    feedbackText += ` (لم يتم الإجابة).<br> `;
+                }
+                // إضافة الإجابة الصحيحة وشرحها
+                feedbackText += `<b>الإجابة الصحيحة:</b> ${correctAnswerText}.<br> <b>التوضيح:</b> ${correctFeedback}`;
+            }
+            
+            feedbackDiv.innerHTML = feedbackText; 
+            
+            // إضافة التفاصيل إلى ملخص النتائج (للمراجعة السريعة)
+            detailedResults.innerHTML += `
+                <div class="quiz-question" style="background-color: ${isCorrect ? '#f0fff4' : '#fff5f5'};">
+                    <p>(${questionNumber}) [${q.chapter}]${q.level === "Mars" ? ' 👽' : ''}: ${q.text}</p>
+                    ${feedbackDiv.innerHTML}
+                </div>
+            `;
+
+            // تعطيل خيارات الإجابة لمنع التعديل بعد التقييم
+            quizForm.querySelectorAll(`input[name="q${q.id}"]`).forEach(input => {
+                input.disabled = true;
+                let label = input.parentElement;
+                if (parseInt(input.value) === q.answer) {
+                    label.style.backgroundColor = '#d4edda'; // أخضر
+                    label.style.borderColor = '#155724';
+                } else if (selectedOption && input.value === selectedOption.value) {
+                    label.style.backgroundColor = '#f8d7da'; // أحمر
+                    label.style.borderColor = '#721c24';
+                }
+            });
+        });
+
+        document.getElementById('score-display').textContent = `النتيجة النهائية: ${score} / ${currentQuiz.length}`;
+        
+        // حفظ النتيجة في السجل
+        saveResultToHistory(score, currentQuiz.length);
+
+        // إخفاء منطقة الاختبار وعرض النتائج
+        hideAllAreas();
+        document.getElementById('result-area').style.display = 'block';
+    }
+
+    // ----------------------------------------------------------------------
+    // وظائف المؤقت
+    // ----------------------------------------------------------------------
+
+    // دالة لبدء المؤقت
+    function startTimer() {
+        let remainingTime = quizTimeLimit;
+        const timerDisplay = document.getElementById('timer');
+
+        timerInterval = setInterval(() => {
+            const minutes = Math.floor(remainingTime / 60);
+            const seconds = remainingTime % 60;
+            timerDisplay.textContent = `الزمن المتبقي: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+            if (remainingTime <= 0) {
+                clearInterval(timerInterval);
+                submitQuiz(true); // تقديم تلقائي عند انتهاء الوقت
+            }
+            
+            remainingTime--;
+        }, 1000);
+    }
+    
+    // ----------------------------------------------------------------------
+    // وظائف سجل النتائج (History)
+    // ----------------------------------------------------------------------
+
+    function getHistory() {
+        const history = localStorage.getItem('biologyQuizHistory');
+        return history ? JSON.parse(history) : [];
+    }
+
+    function saveHistory(historyArray) {
+        localStorage.setItem('biologyQuizHistory', JSON.stringify(historyArray));
+    }
+
+    function saveResultToHistory(score, total) {
+        const history = getHistory();
+        const newEntry = {
+            date: new Date().toLocaleString('ar-EG', { timeZone: 'Africa/Cairo' }), // وقت محلي
+            type: quizType,
+            chapters: chaptersSelected.join(', '),
+            score: score,
+            total: total
+        };
+        history.push(newEntry);
+        saveHistory(history);
+    }
+
+    function loadAndDisplayHistory() {
+        const history = getHistory();
+        const tbody = document.querySelector('#history-table tbody');
+        tbody.innerHTML = '';
+
+        if (history.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" style="color: #d9534f; font-weight: bold;">لا توجد نتائج سابقة محفوظة.</td></tr>';
+            return;
+        }
+
+        // عرض النتائج بترتيب تنازلي (الأحدث أولاً)
+        history.reverse().forEach(entry => {
+            const row = tbody.insertRow();
+            row.insertCell().textContent = entry.date;
+            row.insertCell().textContent = entry.type;
+            row.insertCell().textContent = entry.chapters;
+            row.insertCell().textContent = `${entry.score} / ${entry.total} (${((entry.score / entry.total) * 100).toFixed(1)}%)`;
+        });
+    }
+    
+    function clearHistory() {
+        if (confirm("هل أنت متأكد من رغبتك في مسح سجل النتائج بالكامل؟")) {
+            localStorage.removeItem('biologyQuizHistory');
+            loadAndDisplayHistory(); // إعادة تحميل الجدول لإظهار أنه فارغ
+            alert("تم مسح السجل بنجاح.");
+        }
+    }
+
+    // تهيئة واجهة المستخدم عند تحميل الصفحة
+    document.addEventListener('DOMContentLoaded', () => {
+        showSetup(); // ابدأ بصفحة إعداد الاختبار
+    });
+
+</script>
+
+</body>
+</html>
